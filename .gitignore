@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.env.local
+today-receipt.ait
+.granite
+supabase/.temp
+
+# 토스 브랜드 로고는 앱에서 쓰지 않아 저장소에 넣지 않음
+public/appsintoss-logo.png

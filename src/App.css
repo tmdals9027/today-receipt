@@ -1,0 +1,70 @@
+#root {
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+@media (min-width: 481px) {
+  #root {
+    background-color: #ffffff !important;
+    max-width: 480px;
+    margin: 0 auto;
+  }
+}
+
+.app-shell {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.app-content {
+  flex: 1;
+  overflow-y: auto;
+  padding-bottom: 8px;
+}
+
+/* ---------- Bottom nav ----------
+   앱인토스 UX 가이드: 탭바는 토스 기본 하단 탭과 헷갈리지 않도록 "플로팅 형태"로
+   구현해야 함 (화면 하단에 딱 붙는 일반 바 X). 좌우/하단 여백 + 둥근 모서리 + 그림자로
+   화면 위에 떠 있는 카드처럼 보이게 처리. */
+.bottom-nav {
+  flex-shrink: 0;
+  display: flex;
+  background: #fff;
+  border: none;
+  border-radius: 20px;
+  margin: 8px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+  padding: 8px 4px;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.12);
+}
+
+.bottom-nav-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  border: none;
+  background: transparent;
+  color: #aab1ba;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 4px 0;
+  font-family: inherit;
+}
+
+.bottom-nav-icon {
+  font-size: 17px;
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+.bottom-nav-item.active {
+  color: #3182f6;
+}
+
+.bottom-nav-item.active .bottom-nav-icon {
+  filter: none;
+  opacity: 1;
+}

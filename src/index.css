@@ -1,0 +1,1125 @@
+:root {
+  font-family: sans-serif;
+  --toss-blue: #3182f6;
+  --ink: #191f28;
+  --sub: #6b7684;
+  --plus: #1b8a4c;
+  --minus: #e0421f;
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f2f4f6;
+}
+
+@media (min-width: 481px) {
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    background-color: #f5f5f5 !important;
+  }
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ---------- Screen layout ---------- */
+.screen {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding-bottom: 12px;
+}
+
+/* ---------- Push notification card ---------- */
+.push-card {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  border-radius: 18px;
+  padding: 14px 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+  border: 1px solid rgba(0, 0, 0, 0.04);
+  margin: 0 24px;
+}
+
+.push-card-icon {
+  font-size: 22px;
+}
+
+.push-card-title {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.push-card-body {
+  font-size: 13px;
+  color: var(--sub);
+  margin-top: 2px;
+}
+
+/* ---------- Day input ---------- */
+.day-input {
+  width: calc(100% - 48px);
+  margin: 0 24px;
+  border-radius: 16px;
+  border: 1.5px solid #e5e8eb;
+  background: #fff;
+  padding: 16px;
+  font-size: 15px;
+  font-family: inherit;
+  resize: none;
+  line-height: 1.55;
+  color: var(--ink);
+}
+
+.day-input:focus {
+  outline: none;
+  border-color: var(--toss-blue);
+}
+
+.day-input-hint {
+  margin: -6px 24px 0;
+  font-size: 11.5px;
+  color: #9aa2ab;
+  padding: 0 4px;
+}
+
+/* ---------- Receipt ---------- */
+.story-frame {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0 8px;
+}
+
+
+.receipt-paper {
+  width: 100%;
+  max-width: 300px;
+  position: relative;
+  font-family: -apple-system, "Apple SD Gothic Neo", "Pretendard", sans-serif;
+  color: #2b2620;
+  background: var(--r-bg, #ffffff);
+  border: 1.5px solid var(--r-edge, #eceff2);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.08), 0 4px 12px rgba(0, 0, 0, 0.05);
+  padding: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  /* html-to-image로 캡처할 때 overflow:hidden + border-radius 조합만으로는 모서리가 완벽히
+     안 잘리는 경우가 있어서(패턴 배경 넣고 나서 모서리에 네모난 조각이 삐져나오는 게 눈에 띔,
+     2026-07-23 실기기 피드백) clip-path로 한 번 더 강제로 둥글게 잘라줌.
+     (2026-07-24: 여백에 하얀 테두리가 살짝 남는 문제 — 1px 안쪽으로 더 파고드는 시도와
+     capture 배경 투명화를 같이 해봤는데, 그 조합이 무한멈춤/검은화면 악화와 겹쳐서 일단
+     원상복구함. 이 여백 이슈는 나중에 더 안전하게 재시도할 것.) */
+  clip-path: inset(0 round 10px);
+}
+
+.receipt-serrated {
+  height: 14px;
+  width: 100%;
+  background-image: linear-gradient(
+      45deg,
+      transparent 33.333%,
+      var(--r-edge, #eceff2) 33.333%,
+      var(--r-edge, #eceff2) 66.667%,
+      transparent 66.667%
+    ),
+    linear-gradient(
+      -45deg,
+      transparent 33.333%,
+      var(--r-edge, #eceff2) 33.333%,
+      var(--r-edge, #eceff2) 66.667%,
+      transparent 66.667%
+    );
+  background-size: 14px 28px;
+  background-position: 0 -7px;
+}
+
+.receipt-serrated-bottom {
+  transform: scaleY(-1);
+}
+
+.receipt-inner {
+  padding: 20px 22px 22px;
+  text-align: center;
+}
+
+.receipt-brand-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  /* 테마 색(핑크/민트 등)을 안 타고 항상 진한 잉크색으로 고정 — 테마 바꿔도 브랜드 글자는
+     그대로 검은색으로 유지돼요(2026-07-23 실기기 피드백 반영) */
+  color: #191f28;
+  opacity: 0.75;
+}
+
+.receipt-brand {
+  font-weight: 800;
+  font-size: 19px;
+  letter-spacing: 0.5px;
+  margin-top: 2px;
+  color: #191f28;
+}
+
+.receipt-sub {
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: #666;
+  margin-top: 2px;
+}
+
+.receipt-date {
+  font-size: 11px;
+  color: #444;
+  margin-top: 8px;
+}
+
+.receipt-rhythm {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  font-size: 10.5px;
+  color: #555;
+  margin-top: 6px;
+}
+
+.receipt-divider {
+  border-top: 1.5px dashed var(--r-edge, #e5e8eb);
+  margin: 12px 0;
+}
+
+.receipt-headline {
+  font-size: 14px;
+  font-weight: 800;
+  line-height: 1.5;
+  background: var(--r-edge, #f2f4f6);
+  border-radius: 12px;
+  padding: 8px 12px;
+  opacity: 0.85;
+}
+
+.receipt-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.receipt-items li {
+  font-size: 12.5px;
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid var(--r-edge, #eceff2);
+  border-radius: 12px;
+  padding: 10px 12px;
+}
+
+.receipt-item-main {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.receipt-item-label {
+  flex: 1;
+  font-weight: 600;
+}
+
+.receipt-item-desc {
+  font-size: 10.5px;
+  color: #777;
+  margin-top: 3px;
+  font-style: italic;
+}
+
+.receipt-item-amount {
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.receipt-item-amount.plus {
+  color: #1b6b3a;
+}
+
+.receipt-item-amount.minus {
+  color: #b3311a;
+}
+
+.receipt-total-box {
+  background: var(--r-edge, #f2f4f6);
+  border-radius: 14px;
+  padding: 12px 16px;
+}
+
+.receipt-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.receipt-total-row .plus {
+  color: #1b6b3a;
+}
+.receipt-total-row .minus {
+  color: #b3311a;
+}
+
+.receipt-total-caption {
+  font-size: 11.5px;
+  color: #555;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.receipt-comment {
+  font-size: 11px;
+  color: #666;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px dashed var(--r-edge, #e5e8eb);
+  font-style: italic;
+  line-height: 1.4;
+}
+
+.receipt-item-category {
+  font-size: 9.5px;
+  color: #9a9089;
+  margin-top: 4px;
+  font-weight: 600;
+}
+
+.receipt-grade-stamp {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--r-accent, #b3311a);
+  color: var(--r-accent, #b3311a);
+  transform: rotate(12deg);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.receipt-grade-stamp-label {
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+.receipt-grade-stamp-value {
+  font-size: 15px;
+  font-weight: 800;
+  line-height: 1;
+  margin-top: 1px;
+}
+
+.receipt-barcode {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1.5px;
+  height: 32px;
+  margin-top: 4px;
+}
+
+.receipt-barcode span {
+  display: inline-block;
+  height: 100%;
+  background: #1a1a1a;
+}
+
+.receipt-footer {
+  margin-top: 8px;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: #555;
+}
+
+.receipt-watermark-overlay {
+  position: absolute;
+  top: -30%;
+  left: -30%;
+  width: 160%;
+  height: 160%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  pointer-events: none;
+  transform: rotate(-28deg);
+  z-index: 5;
+  overflow: hidden;
+}
+
+.receipt-watermark-row {
+  white-space: nowrap;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 4px;
+  color: rgba(25, 31, 40, 0.055);
+}
+
+.receipt-invite {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 4px;
+}
+
+.receipt-qr {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: 3px solid #1a1a1a;
+  background: #fff;
+}
+
+.receipt-invite-text {
+  text-align: left;
+  font-size: 10.5px;
+  color: #333;
+  line-height: 1.5;
+}
+
+.receipt-invite-code {
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* ---------- Nickname editor ---------- */
+.nickname-display-btn {
+  border: none;
+  background: none;
+  color: var(--sub);
+  font-size: 12.5px;
+  font-weight: 600;
+  padding: 4px 8px;
+}
+
+.nickname-edit-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nickname-input {
+  border: 1.5px solid #e5e8eb;
+  border-radius: 100px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-family: inherit;
+  width: 120px;
+}
+
+.nickname-input:focus {
+  outline: none;
+  border-color: var(--toss-blue);
+}
+
+.nickname-save-btn {
+  border: none;
+  background: var(--toss-blue);
+  color: #fff;
+  border-radius: 100px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+/* ---------- Ad reward confirmation ---------- */
+.ad-reward-confirm {
+  text-align: center;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1b6b3a;
+  background: #eafaf0;
+  border-radius: 100px;
+  padding: 8px 12px;
+}
+
+/* ---------- Theme picker ---------- */
+.theme-picker {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 4px 24px;
+}
+
+.theme-swatch {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 100px;
+  border: 1.5px solid #eceff2;
+  background: #fff;
+  padding: 7px 12px 7px 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #4e5968;
+}
+
+.theme-swatch::before {
+  content: "";
+  display: block;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.theme-swatch.active {
+  border-color: var(--toss-blue);
+  color: var(--toss-blue);
+  background: #eaf1ff;
+}
+
+.theme-swatch-check {
+  font-size: 11px;
+}
+
+.theme-swatch-label {
+  white-space: nowrap;
+}
+
+/* ---------- Ranking room ---------- */
+.ranking-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 0 24px;
+}
+
+.ranking-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 12px 14px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.ranking-card.me {
+  border: 1.5px solid var(--toss-blue);
+}
+
+.ranking-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  border: none;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+  font-family: inherit;
+  color: inherit;
+}
+
+.expand-caret {
+  font-size: 10px;
+  color: #b0b8c1;
+  flex-shrink: 0;
+}
+
+.ranking-rank {
+  width: 22px;
+  text-align: center;
+  font-size: 15px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ranking-emoji {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ranking-name-block {
+  flex: 1;
+  min-width: 0;
+}
+
+.ranking-name {
+  font-size: 14px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ranking-total {
+  font-size: 13px;
+  font-weight: 700;
+  margin-top: 2px;
+}
+
+.ranking-total.plus {
+  color: var(--plus);
+}
+.ranking-total.minus {
+  color: var(--minus);
+}
+.ranking-total.locked {
+  color: #8b95a1;
+}
+
+.badge {
+  font-size: 9.5px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 100px;
+  white-space: nowrap;
+}
+
+.badge-gold {
+  background: #fff2cc;
+  color: #8a6d00;
+}
+
+.badge-dark {
+  background: #eceff2;
+  color: #4c5560;
+}
+
+.comment-section {
+  margin-top: 8px;
+  padding: 10px 16px 12px;
+  border-top: 1px solid #f0f1f3;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.comment-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.comment-item {
+  font-size: 12.5px;
+  line-height: 1.4;
+  background: #f4f5f7;
+  border-radius: 10px;
+  padding: 7px 10px;
+}
+
+.comment-author {
+  font-weight: 700;
+  color: #4e5968;
+  margin-right: 5px;
+}
+
+.comment-body {
+  color: #333d4b;
+}
+
+.comment-input-row {
+  display: flex;
+  gap: 6px;
+}
+
+.comment-input {
+  flex: 1;
+  border: 1px solid #e5e8eb;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12.5px;
+  font-family: inherit;
+  background: #fff;
+}
+
+.comment-input:focus {
+  outline: none;
+  border-color: var(--toss-blue);
+}
+
+.comment-send-btn {
+  border: none;
+  background: #191f28;
+  color: #fff;
+  border-radius: 10px;
+  padding: 0 14px;
+  font-size: 12.5px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.comment-send-btn:disabled {
+  background: #d1d6db;
+}
+
+.expanded-items {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px dashed #e5e8eb;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.expanded-item-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+}
+
+.expanded-item-row .plus {
+  color: var(--plus);
+}
+.expanded-item-row .minus {
+  color: var(--minus);
+}
+
+.expanded-item-desc {
+  font-size: 11px;
+  color: #8a919b;
+  font-style: italic;
+  margin-top: 2px;
+}
+
+.item-reaction-row {
+  display: flex;
+  gap: 3px;
+  margin-top: 5px;
+}
+
+.ad-banner-slot {
+  width: 100%;
+  height: 96px;
+  margin-top: 4px;
+}
+
+/* 2026-07-24: 찐친 랭킹방이 여러 방 동시 참여를 지원하면서 추가된 "방 목록" 카드 */
+.room-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  width: 100%;
+  text-align: left;
+  border: 1px solid #F0E4D6;
+  background: #fff;
+  border-radius: 14px;
+  padding: 14px 16px;
+}
+
+.room-card-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: #191F28;
+}
+
+.room-card-meta {
+  font-size: 12px;
+  color: #8B7C6E;
+}
+
+/* ---------- Calendar ---------- */
+.cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.cal-nav-btn {
+  border: none;
+  background: #fff;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--sub);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+}
+
+.cal-month-label {
+  font-size: 15px;
+  font-weight: 700;
+  min-width: 90px;
+  text-align: center;
+}
+
+.cal-month-total {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--sub);
+  font-weight: 600;
+}
+
+.cal-month-total .plus {
+  color: var(--plus);
+}
+.cal-month-total .minus {
+  color: var(--minus);
+}
+
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 5px;
+  padding: 0 24px;
+}
+
+.cal-weekdays {
+  margin-top: 4px;
+}
+
+.cal-weekday {
+  text-align: center;
+  font-size: 10.5px;
+  color: #b0b8c1;
+  font-weight: 700;
+}
+
+.cal-cell {
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  border: 1.5px solid transparent;
+  background: #fff;
+  border-radius: 12px;
+  font-family: inherit;
+  padding: 2px;
+}
+
+.cal-cell.empty {
+  background: transparent;
+  box-shadow: none;
+}
+
+.cal-cell:disabled {
+  color: #c3c9d0;
+}
+
+.cal-cell.today {
+  border-color: var(--toss-blue);
+}
+
+.cal-cell.selected {
+  background: #eaf1ff;
+}
+
+.cal-day-num {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.cal-stamp {
+  font-size: 9.5px;
+  font-weight: 800;
+  padding: 1px 4px;
+  border-radius: 100px;
+  transform: rotate(-6deg);
+}
+
+.cal-stamp.plus {
+  color: var(--plus);
+  border: 1.5px solid var(--plus);
+}
+
+.cal-stamp.minus {
+  color: var(--minus);
+  border: 1.5px solid var(--minus);
+}
+
+.cal-detail {
+  margin: 6px 24px 0;
+  background: #fff;
+  border-radius: 16px;
+  padding: 14px 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.cal-detail-header {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.cal-detail-header .plus {
+  color: var(--plus);
+}
+.cal-detail-header .minus {
+  color: var(--minus);
+}
+
+.cal-detail-items {
+  list-style: none;
+  margin: 10px 0 0;
+  padding-top: 10px;
+  border-top: 1px dashed #e5e8eb;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cal-detail-items li {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+.cal-detail-items .plus {
+  color: var(--plus);
+}
+.cal-detail-items .minus {
+  color: var(--minus);
+}
+
+.cal-detail-grade {
+  display: inline-block;
+  margin-left: 6px;
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #3182f6;
+  background: #eff5ff;
+  border-radius: 999px;
+  padding: 2px 8px;
+  vertical-align: middle;
+}
+
+.cal-detail-comment {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed #e5e8eb;
+  font-size: 11.5px;
+  color: #666;
+  font-style: italic;
+  line-height: 1.4;
+}
+
+/* ================= 영수증 꾸미기 ================= */
+
+/* ---------- 프레임: 폴라로이드 ----------
+   기울임(rotate)은 뺐어요 — 회전시키면 카드가 화면엔 예쁘게 기울어 보이지만, 캡처
+   라이브러리(html-to-image)는 회전 전 원래 사각형 박스 크기만큼만 이미지를 잘라가서
+   회전한 모서리가 그 밖으로 나가면 캡처된 이미지에서 잘리거나 빈 여백처럼 보였어요
+   (2026-07-23 실기기 피드백). 세피아 톤 + 비네트 + 그레인만으로 사진 느낌을 냄. */
+.receipt-paper.frame-polaroid {
+  border-radius: 6px;
+  clip-path: inset(0 round 6px);
+  filter: sepia(0.16) saturate(0.88) contrast(0.93) brightness(1.03);
+  box-shadow: 0 16px 30px rgba(0, 0, 0, 0.18);
+}
+
+.receipt-paper.frame-polaroid .receipt-inner {
+  padding-bottom: 56px;
+}
+
+/* 가장자리 살짝 어둡게(비네트) — 폴라로이드 특유의 중심 밝고 테두리 어두운 느낌.
+   0.08 → 0.2로 진하게 (예전엔 거의 안 보였음) */
+.receipt-paper.frame-polaroid::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 42%, rgba(0, 0, 0, 0.2) 100%);
+  pointer-events: none;
+}
+
+/* 필름 그레인(지글지글한 화질) — SVG feTurbulence 노이즈. baseFrequency를 낮춰서(0.85→0.55)
+   알갱이를 더 굵게, opacity도 0.5→0.75로 올려서 확실히 보이게 함 */
+.receipt-paper.frame-polaroid::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.55' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  opacity: 0.75;
+  mix-blend-mode: overlay;
+  pointer-events: none;
+}
+
+/* ---------- 프레임: 압정 ----------
+   마스킹테이프 대신. 카드 위쪽 가운데에 압정 아이콘 하나만 얹는 방식이라 카드 경계
+   밖으로 삐져나오는 요소가 전혀 없어요 — 그래서 캡처 잘림 위험이 구조적으로 없어요. */
+.receipt-pin {
+  position: absolute;
+  top: -6px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+  z-index: 3;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.2));
+  pointer-events: none;
+}
+
+/* ---------- 패턴 배경 ----------
+   예전엔 테마 색(--r-edge)을 진하게 그대로 써서 "너무 지저분하다"는 피드백을 받음.
+   테마 색 대신 무채색을 아주 옅게(6~9%) 써서 어떤 테마에서도 은은한 종이 질감 정도로만
+   보이게 톤다운함. 간격도 넓혀서 밀도를 낮춤 (2026-07-23 실기기 피드백 반영) */
+.receipt-paper.pat-dot {
+  background-image: radial-gradient(rgba(0, 0, 0, 0.07) 1.2px, transparent 1.3px);
+  background-size: 16px 16px;
+}
+
+.receipt-paper.pat-grid {
+  background-image: linear-gradient(rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* ---------- 스티커 ---------- */
+.receipt-sticker {
+  position: absolute;
+  z-index: 3;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.12));
+  pointer-events: none;
+}
+
+/* ---------- 저장/공유 진행 단계 표시 (임시 진단용) ---------- */
+.share-step-toast {
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  color: #4e5968;
+  background: #f2f4f6;
+  border-radius: 100px;
+  padding: 6px 12px;
+  margin-top: -2px;
+}
+
+/* ---------- 꾸미기 버튼 + 바텀시트 ---------- */
+.deco-trigger-btn {
+  border: none;
+  background: #f2f4f6;
+  color: #191f28;
+  border-radius: 100px;
+  padding: 10px 18px;
+  font-size: 13px;
+  font-weight: 700;
+  display: block;
+  margin: 0 auto;
+}
+
+.deco-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 50;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.deco-sheet {
+  width: 100%;
+  max-width: 480px;
+  background: #fff;
+  border-radius: 20px 20px 0 0;
+  padding: 14px 0 24px;
+  max-height: 80vh;
+  overflow-y: auto;
+}
+
+.deco-sheet-handle {
+  width: 36px;
+  height: 4px;
+  background: #dfe3e8;
+  border-radius: 100px;
+  margin: 0 auto 12px;
+}
+
+.deco-sheet-title {
+  font-size: 15px;
+  font-weight: 800;
+  padding: 0 20px;
+  margin-bottom: 14px;
+}
+
+.deco-section {
+  padding: 0 20px;
+  margin-bottom: 16px;
+}
+
+.deco-section-label {
+  font-size: 12px;
+  font-weight: 700;
+  color: #4e5968;
+  margin-bottom: 8px;
+}
+
+.chip-row {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+
+.chip {
+  flex-shrink: 0;
+  border: 1.5px solid #eceff2;
+  border-radius: 12px;
+  background: #fff;
+  padding: 8px 12px;
+  font-size: 11.5px;
+  font-weight: 600;
+  color: #4e5968;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+  font-family: inherit;
+}
+
+.chip.active {
+  border-color: #3182f6;
+  color: #3182f6;
+  background: #eaf1ff;
+}
+
+.chip-swatch-dot {
+  width: 14px;
+  height: 14px;
+  border-radius: 4px;
+  flex-shrink: 0;
+}
+
+.deco-sheet-close {
+  display: block;
+  margin: 4px 20px 0;
+  width: calc(100% - 40px);
+  border: none;
+  background: #191f28;
+  color: #fff;
+  border-radius: 14px;
+  padding: 13px;
+  font-size: 14px;
+  font-weight: 700;
+}
