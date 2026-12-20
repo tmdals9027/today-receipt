@@ -14,6 +14,7 @@
 // 프로젝트 문서에 같이 준 마이그레이션 SQL을 Supabase SQL Editor에서 먼저 실행해주세요.
 
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+import { koreaActiveDateKey } from "../_shared/date.ts";
 import { resolveUserId, SessionError } from "../_shared/session.ts";
 
 const SUPABASE_URL = Deno.env.get("SUPABASE_URL")!;
@@ -96,7 +97,7 @@ async function buildRoomStatus(supabase: any, roomId: string, requesterUserId: s
     (m: any) => m.user_id === requesterUserId || (!bannedSet.has(m.user_id) && !blockedSet.has(m.user_id))
   );
 
-  const todayKey = new Date().toISOString().slice(0, 10);
+  const todayKey = koreaActiveDateKey();
   // deno-lint-ignore no-explicit-any
   const userIds = members.map((m: any) => m.user_id);
   const { data: receipts } = await supabase
@@ -329,7 +330,7 @@ Deno.serve(async (req: Request) => {
         return json({ error: "같은 방 멤버한테만 댓글을 남길 수 있어요." }, 400);
       }
 
-      const todayKey = new Date().toISOString().slice(0, 10);
+      const todayKey = koreaActiveDateKey();
       const { error: insertError } = await supabase.from("room_comments").insert({
         room_id: roomId,
         target_user_id: targetUserId,

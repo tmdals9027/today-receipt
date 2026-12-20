@@ -149,3 +149,21 @@ test("브라우저 사전 요청이 토큰 헤더를 허용한다", async () => 
     assert.match(res.headers.get("access-control-allow-headers")!, /x-session-token/, name);
   }
 });
+
+// 앱은 한국 시간 새벽 5시에 날짜를 넘겨요. 랭킹방도 같은 날짜를 봐야 해요.
+for (const [kst, dateKey] of [
+  ["2026-12-21T04:59:00+09:00", "2026-12-20"],
+  ["2026-12-21T05:00:00+09:00", "2026-12-21"],
+  ["2026-12-21T08:59:00+09:00", "2026-12-21"],
+  ["2026-12-21T23:30:00+09:00", "2026-12-21"],
+]) {
+  test(`랭킹방은 ${kst}에 ${dateKey} 영수증과 댓글을 보여준다`, async (t) => {
+    t.mock.timers.enable({ apis: ["Date"], now: Date.parse(kst) });
+    db.receipt_history.push({ id: "t1", anon_user_id: ME, date_key: dateKey, total: 777, items: [] });
+    const res = await call("room-sync", { action: "comment", roomId: "r1", targetUserId: ME, body: "굿" }, myToken);
+    const me = res.body.members.find((m: { userId: string }) => m.userId === ME);
+    assert.equal(me.total, 777);
+    assert.equal(me.comments.length, 1);
+    assert.equal(db.room_comments[0].date_key, dateKey);
+  });
+}
